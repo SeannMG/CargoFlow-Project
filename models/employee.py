@@ -6,6 +6,7 @@ class Employee(Person):
         super().__init__(name, email, phone)
         self._employee_id = employee_id
         self._job_title = job_title
+        self._shipments = []
 
 
     @property
@@ -30,6 +31,14 @@ class Employee(Person):
             raise ValueError("Job title cannot be empty")
 
         self._job_title = value.strip()
+
+
+    @property
+    def shipments(self):
+        return self._shipments
+
+    def add_shipment(self, shipment):
+        self._shipments.append(shipment)
 
     
     def display_info(self):

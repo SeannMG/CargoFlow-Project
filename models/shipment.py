@@ -6,6 +6,7 @@ class Shipment:
         self._cargo_description = cargo_description
         self._status = status
         self._customer = customer
+        self._employees = []
 
         
 
@@ -76,6 +77,15 @@ class Shipment:
     @customer.setter
     def customer(self, value):
         self._customer = value
+
+
+    @property
+    def employees(self):
+        return self._employees
+
+    def add_employee(self, employee):
+        self._employees.append(employee)
+        employee.add_shipment(self)
 
 
     def display_info(self):
