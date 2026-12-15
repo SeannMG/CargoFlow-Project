@@ -1,12 +1,13 @@
 class Shipment:
-    def __init__(self, shipment_id, origin, destination, cargo_description, status):
+    def __init__(self, shipment_id, origin, destination, cargo_description, status, customer):
         self._shipment_id = shipment_id
         self._origin = origin
         self._destination = destination
         self._cargo_description = cargo_description
         self._status = status
-        
+        self._customer = customer
 
+        
 
     @property
     def shipment_id(self):
@@ -66,6 +67,15 @@ class Shipment:
             raise ValueError("Status cannot be empty")
 
         self._status = value.strip()
+
+
+    @property
+    def customer(self):
+        return self._customer
+
+    @customer.setter
+    def customer(self, value):
+        self._customer = value
 
 
     def display_info(self):
