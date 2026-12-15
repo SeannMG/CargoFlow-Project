@@ -2,10 +2,26 @@ from models.person import Person
 
 class Customer(Person):
 
-    def __init__(self, name, email, phone, company_name):
+    def __init__(self, customer_id, name, email, phone, company_name):
         super().__init__(name, email, phone)
+        self._customer_id = customer_id
         self._company_name = company_name
         self._shipments = []
+
+
+    
+
+    @property
+    def customer_id(self):
+        return self._customer_id
+
+    @customer_id.setter
+    def customer_id(self, value):
+        if not value.strip():
+            raise ValueError("Customer ID cannot be empty")
+
+        self._customer_id = value.strip()
+
 
     @property
     def company_name(self):
