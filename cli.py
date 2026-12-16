@@ -62,7 +62,28 @@ def customer_menu(customers, employees, shipments):
             print("Invalid choice. Please try again")
 
     
+def shipment_menu(customers, employees, shipments):
 
+    while True:
+        print("=====SHIPMENT MANAGEMENT=====")
+        print("1. Register Shipment")
+        print("2. View Shipments")
+        print("3. Return to Main Menu")
+
+        choice = input("Enter your choice: ")
+
+        if choice == "1":
+            print("Register Shipment")
+
+        elif choice == "2":
+            print("View Shipments")
+
+        elif choice == "3":
+            print("Returning to Main Menu")
+            break
+
+        else:
+            print("Invalid choice. Please try again") 
 
 
 
@@ -87,7 +108,7 @@ def main_menu():
             print("You selected Manage Employees")
 
         elif choice == "3":
-            print("You selected Manage Shipments")
+            shipment_menu(customers, employees, shipments)
 
         elif choice == "4":
             print("Exiting CargoFlow")
