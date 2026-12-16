@@ -1,5 +1,27 @@
 {
-    "customers": [],
+    "customers": [
+        {
+            "customer_id": "CUS001",
+            "name": "Derick",
+            "email": "Derick@gmail.com",
+            "phone": "0712345678",
+            "company_name": "Paint Sellers"
+        },
+        {
+            "customer_id": "CUS002",
+            "name": "Olive",
+            "email": "Olive@gmail.com",
+            "phone": "0798765432",
+            "company_name": "Nail supplies"
+        },
+        {
+            "customer_id": "CUS003",
+            "name": "Elizabeth",
+            "email": "Elizabeth@gmail.com",
+            "phone": "0712345678",
+            "company_name": "KEBS"
+        }
+    ],
     "employees": [],
     "shipments": []
 }

@@ -8,7 +8,7 @@ from storage import load_all_data, save_all_data
 
 
 
-def customer_menu(customers):
+def customer_menu(customers, employees, shipments):
 
     while True:
         print("========== CUSTOMER MANAGEMENT ==========")
@@ -19,13 +19,43 @@ def customer_menu(customers):
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            print("Register Customer")
+            print("\n=====REGISTER CUSTOMER=====")
+            
+            customer_id = input("Enter Customer ID: ")
+            name = input("Enter Name: ")
+            email = input("Enter Email: ")
+            phone = input("Enter Phone: ")
+            company_name = input("Enter Company Name: ")
+
+            customer = Customer(
+                customer_id,
+                name,
+                email,
+                phone,
+                company_name
+            )
+
+            customers.append(customer)
+
+            save_all_data(customers, employees, shipments)
+
+            print("\nCustomer registered successfully")
 
         elif choice == "2":
-            print("View Customers")
+            print("\n=====REGISTERED CUSTOMER=====")
+
+            if not customers:
+                print("No customers registered yet")
+
+            else:
+                for customer in customers:
+                    print("\n============")
+                    print(f"Customer ID: {customer.customer_id}")
+                    customer.display_info()
 
         elif choice == "3":
             print("Returning to Main Menu")
+            
             break
 
         else:
@@ -51,7 +81,7 @@ def main_menu():
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            customer_menu(customers)
+            customer_menu(customers, employees, shipments)
 
         elif choice == "2":
             print("You selected Manage Employees")

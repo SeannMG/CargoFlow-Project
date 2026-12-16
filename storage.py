@@ -14,7 +14,7 @@ def load_data():
 
 def save_data(data):
     with open("data/cargoflow.json", "w") as file:
-        json.dump(data, file)
+        json.dump(data, file, indent=4)
 
 
 
