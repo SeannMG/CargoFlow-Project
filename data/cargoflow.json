@@ -30,5 +30,15 @@
         }
     ],
     "employees": [],
-    "shipments": []
+    "shipments": [
+        {
+            "shipment_id": "SHP001",
+            "origin": "Mombasa",
+            "destination": "Nairobi",
+            "cargo_description": "Electronics",
+            "status": "Transit",
+            "customer_id": "CUS004",
+            "employee_ids": []
+        }
+    ]
 }

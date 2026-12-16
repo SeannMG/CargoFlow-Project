@@ -61,6 +61,8 @@ def customer_menu(customers, employees, shipments):
         else:
             print("Invalid choice. Please try again")
 
+
+
     
 def shipment_menu(customers, employees, shipments):
 
@@ -73,7 +75,57 @@ def shipment_menu(customers, employees, shipments):
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            print("Register Shipment")
+            print("\n===== REGISTER SHIPMENT =====")
+
+            if not customers:
+                print("No Customers registered yet. Please register a customer first.")
+
+            else:
+                shipment_id = input("Enter Shipment ID: ")
+                origin = input("Enter Origin: ")
+                destination = input("Enter Destination: ")
+                cargo_description = input("Enter Cargo Description: ")
+                status = input("Enter Shipment Status: ")
+
+
+                print("\n===== SELECT CUSTOMER =====")
+
+                for customer in customers:
+                    print(f"{customer.customer_id} - {customer.name} ({customer.company_name})")
+
+
+                customer_id = input("Enter Customer ID: ")
+
+                customer = None
+
+                for item in customers:
+                    if item.customer_id == customer_id:
+                        customer = item
+                        break
+
+
+                if customer is None:
+                    print("Customer not found. Shipment was not registered.")
+
+                else:
+                    shipment = Shipment(
+                        shipment_id,
+                        origin,
+                        destination,
+                        cargo_description,
+                        status,
+                        customer
+                    )
+
+                    customer.add_shipment(shipment)
+                    shipments.append(shipment)
+
+                    save_all_data(customers, employees, shipments)
+
+                    print("\nShipment registered successfully!")
+
+
+
 
         elif choice == "2":
             print("View Shipments")
@@ -84,6 +136,11 @@ def shipment_menu(customers, employees, shipments):
 
         else:
             print("Invalid choice. Please try again") 
+
+
+
+
+
 
 
 
