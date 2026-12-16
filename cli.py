@@ -128,7 +128,20 @@ def shipment_menu(customers, employees, shipments):
 
 
         elif choice == "2":
-            print("View Shipments")
+            print("\n===== REGISTERED SHIPMENTS =====")
+
+            if not shipments:
+                print("No Shipments registered yet")
+
+            else:
+                for shipment in shipments:
+                    print("\n===========")
+                    shipment.display_info()
+                    print(f"Customer: {shipment.customer.name}")
+                    print(f"Customer ID: {shipment.customer.customer_id}")
+
+
+
 
         elif choice == "3":
             print("Returning to Main Menu")
