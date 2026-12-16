@@ -20,6 +20,13 @@
             "email": "Elizabeth@gmail.com",
             "phone": "0712345678",
             "company_name": "KEBS"
+        },
+        {
+            "customer_id": "CUS004",
+            "name": "Tomashi",
+            "email": "Tomashi@gmail.com",
+            "phone": "0712345678",
+            "company_name": "DevTech"
         }
     ],
     "employees": [],
