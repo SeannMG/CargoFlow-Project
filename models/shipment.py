@@ -13,7 +13,7 @@ class Shipment:
     @property
     def shipment_id(self):
         return self._shipment_id
-
+   
     @shipment_id.setter
     def shipment_id(self, value):
         if not value.strip():
