@@ -29,7 +29,15 @@
             "company_name": "DevTech"
         }
     ],
-    "employees": [],
+    "employees": [
+        {
+            "name": "James Mwangi",
+            "email": "james@gmail.com",
+            "phone": "0712345678",
+            "employee_id": "EMP001",
+            "job_title": "Operations Manager"
+        }
+    ],
     "shipments": [
         {
             "shipment_id": "SHP001",

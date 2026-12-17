@@ -75,7 +75,30 @@ def employee_menu(customers, employees, shipments):
         choice = input("Enter your choice: ")
 
         if choice == "1":
-            print("You selected Register Employee")
+            print("\n=====REGISTER EMPLOYEE=====")
+
+            employee_id = input("Enter Employee ID: ").strip()
+            name = input("Enter Name: ").strip()
+            email = input("Enter Email: ").strip()
+            phone = input("Enter Phone: ").strip()
+            job_title = input("Enter Job Title: ").strip()
+
+            employee = Employee(
+                name,
+                email,
+                phone,
+                employee_id,
+                job_title
+            )
+
+            employees.append(employee)
+
+            save_all_data(customers, employees, shipments)
+
+            print("\nEmployee registered successfully!")
+
+
+
 
         elif choice == "2":
             print("You selected View Employees")
