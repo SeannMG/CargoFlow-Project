@@ -70,7 +70,8 @@ def shipment_menu(customers, employees, shipments):
         print("=====SHIPMENT MANAGEMENT=====")
         print("1. Register Shipment")
         print("2. View Shipments")
-        print("3. Return to Main Menu")
+        print("3. Update Shipment Status")
+        print("4. Return to Main Menu")
 
         choice = input("Enter your choice: ")
 
@@ -142,8 +143,44 @@ def shipment_menu(customers, employees, shipments):
 
 
 
-
         elif choice == "3":
+            print("\n===== UPDATE SHIPMENT STATUS =====")
+
+            if not shipments:
+                print("No shipments registered yet.")
+
+            else:
+                shipment_id = input("Enter Shipment ID: ").strip()
+
+                shipment = None
+
+                for item in shipments:
+                    if item.shipment_id == shipment_id:
+                        shipment = item
+                        break
+
+
+                if shipment is None:
+                    print("Shipment not found.")
+
+                else:
+                    print(f"\nCurrent Status: {shipment.status}")
+
+                    new_status = input("Enter New Status: ").strip()
+
+                    try:
+                        shipment.status = new_status
+
+                        save_all_data(customers, employees, shipments)
+
+                        print("\nShipment status updated successfully!")
+
+                    except ValueError as error:
+                        print(f"\nError: {error}")
+
+
+
+        elif choice == "4":
             print("Returning to Main Menu")
             break
 

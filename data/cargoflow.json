@@ -36,7 +36,7 @@
             "origin": "Mombasa",
             "destination": "Nairobi",
             "cargo_description": "Electronics",
-            "status": "Transit",
+            "status": "Delivered",
             "customer_id": "CUS004",
             "employee_ids": []
         }
