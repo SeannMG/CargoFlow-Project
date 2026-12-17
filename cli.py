@@ -137,7 +137,8 @@ def shipment_menu(customers, employees, shipments):
         print("1. Register Shipment")
         print("2. View Shipments")
         print("3. Update Shipment Status")
-        print("4. Return to Main Menu")
+        print("4. Assign Employee to Shipment")
+        print("5. Return to Main Menu")
 
         choice = input("Enter your choice: ")
 
@@ -246,7 +247,69 @@ def shipment_menu(customers, employees, shipments):
 
 
 
+
         elif choice == "4":
+            print("\n===== ASSIGN EMPLOYEE TO SHIPMENT =====")
+
+            if not shipments:
+                print("No shipment registered yet.")
+
+            elif not employees:
+                print("No employees registered yet.")
+
+            else:
+                shipment_id = input("Enter Shipment ID: ").strip()
+
+
+                shipment = None
+
+                for item in shipments:
+                    if item.shipment_id == shipment_id:
+                        shipment = item
+                        break
+
+
+                if shipment is None:
+                    print("Shipment not found.")
+
+                else:
+                    print(f"\nShipment: {shipment.shipment_id}")
+                    print(f"Origin: {shipment.origin}")
+                    print(f"Destination: {shipment.destination}")
+
+                    print("\n===== SELECT EMPLOYEE =====")
+
+                    for employee in employees:
+                        print(f"{employee.employee_id} - {employee.name} ({employee.job_title})")
+
+                    employee_id = input("\nEnter Employee Id: ").strip()
+
+                    employee = None
+
+                    for item in employees:
+                        if item.employee_id == employee_id:
+                            employee = item
+                            break
+
+                    if employee is None:
+                        print("Employee not found.")
+
+                    elif employee in shipment.employees:
+                        print("This employee is already assigned to this shipment.")
+
+                    else:
+                        shipment.add_employee(employee)
+
+                        save_all_data(customers, employees, shipments)
+
+                        print(f"\n{employee.name} assigned to shipment {shipment.shipment_id} successfully!")
+
+                    
+
+
+
+
+        elif choice == "5":
             print("Returning to Main Menu")
             break
 

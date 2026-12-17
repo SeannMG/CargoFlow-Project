@@ -46,7 +46,9 @@
             "cargo_description": "Electronics",
             "status": "Delivered",
             "customer_id": "CUS004",
-            "employee_ids": []
+            "employee_ids": [
+                "EMP001"
+            ]
         }
     ]
 }
