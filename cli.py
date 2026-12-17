@@ -101,7 +101,19 @@ def employee_menu(customers, employees, shipments):
 
 
         elif choice == "2":
-            print("You selected View Employees")
+            print("\n===== REGISTERED EMPLOYEES =====")
+
+            if not employees:
+                print("No employees registered yet.")
+
+            else:
+                for employee in employees:
+                    print("\n==========")
+                    
+                    employee.display_info()
+
+
+
 
         elif choice == "3":
             print("Returning to Main Menu")
